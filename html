@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WachtAlert — Nooit meer wachten op een tandarts</title>
+  <meta name="description" content="Krijg een seintje zodra er een tandarts-afspraak vrijkomt in jouw regio. Gratis tijdens testfase."/>
+  
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="WachtAlert 🦷"/>
+  <meta property="og:description" content="Nooit meer maanden wachten op een tandarts-afspraak."/>
+  <meta property="og:type" content="website"/>
+  
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #fff;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+    
+    /* ===== HEADER ===== */
+    header {
+      text-align: center;
+      padding: 32px 0 24px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 32px;
+    }
+    .logo {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #0d47a1;
+    }
+    .subtitle {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 0;
+    }
+    
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: #0d47a1;
+    }
+    .hero p {
+      color: #333;
+      margin-bottom: 0;
+      font-size: 1.05rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #4caf50;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    
+    /* ===== HOW IT WORKS ===== */
+    .steps {
+      margin-bottom: 32px;
+    }
+    .step {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+    .step-number {
+      background: #0d47a1;
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .step-text strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #1a1a1a;
+    }
+    .step-text {
+      color: #555;
+      font-size: 0.95rem;
+    }
+    
+    /* ===== FORM ===== */
+    .signup-form {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid #e0e0e0;
+    }
+    .signup-form h3 {
+      margin-bottom: 16px;
+      color: #0d47a1;
+      font-size: 1.2rem;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #333;
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #0d47a1;
+      box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+    }
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+    }
+    
+    /* ===== CONSENT ===== */
+    .consent {
+      background: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 0.9rem;
+    }
+    .consent a {
+      color: #0d47a1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .consent a:hover { text-decoration: underline; }
+    
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+    .checkbox-group input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    
+    /* ===== BUTTON ===== */
+    .btn {
+      display: block;
+      width: 100%;
+      background: #0d47a1;
+      color: white;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: center;
+    }
+    .btn:hover { background: #083375; }
+    .btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    
+    /* ===== TRUST BADGES ===== */
+    .trust {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 24px 0;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+    .trust-item svg {
+      width: 18px;
+      height: 18px;
+      color: #4caf50;
+    }
+    
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+      font-size: 0.85rem;
+      color: #777;
+    }
+    footer a {
+      color: #0d47a1;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+    footer a:hover { text-decoration: underline; }
+    
+    /* ===== MOBILE OPTIMIZATIONS ===== */
+    @media (max-width: 480px) {
+      .container { padding: 16px 16px 32px; }
+      header { padding: 24px 0 20px; }
+      h1 { font-size: 1.5rem; }
+      .hero { padding: 20px; }
+      .hero h2 { font-size: 1.25rem; }
+      .btn { padding: 12px 16px; font-size: 1rem; }
+    }
+    
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate { animation: fadeIn 0.4s ease-out forwards; }
+    .animate-delay-1 { animation-delay: 0.1s; opacity: 0; }
+    .animate-delay-2 { animation-delay: 0.2s; opacity: 0; }
+    .animate-delay-3 { animation-delay: 0.3s; opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- HEADER -->
+    <header class="animate">
+      <div class="logo">🦷</div>
+      <h1>WachtAlert</h1>
+      <p class="subtitle">Nooit meer wachten op een tandarts-afspraak</p>
+    </header>
+    
+    <!-- HERO -->
+    <section class="hero animate animate-delay-1">
+      <span class="badge">✨ Gratis tijdens testfase</span>
+      <h2>Krijg een seintje zodra er iets vrijkomt</h2>
+      <p>Geen maanden meer wachten. Wij scannen praktijken in jouw regio en notificeren je direct bij een vrijkomende afspraak.</p>
+    </section>
+    
+    <!-- HOW IT WORKS -->
+    <section class="steps animate animate-delay-2">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-text">
+          <strong>Meld je aan in 30 seconden</strong>
+          Vul je postcode in en kies wat je zoekt. Geen creditcard, geen verplichtingen.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-text">
+          <strong>Wij scannen voor je</strong>
+          Ons systeem checkt continu praktijken in jouw regio op vrijkomende slots.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-text">
+          <strong>Krijg een alert → boek direct</strong>
+          Zodra er iets vrijkomt: seintje via WhatsApp of e-mail. Jij boekt, klaar.
+        </div>
+      </div>
+    </section>
+    
+    <!-- TRUST BADGES -->
+    <div class="trust animate animate-delay-3">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>GDPR compliant</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>Geen medische data</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>Opzeggen kan altijd</span>
+      </div>
+    </div>
+    
+    <!-- SIGNUP FORM -->
+    <section class="signup-form animate animate-delay-3">
+      <h3>🔔 Meld je aan voor de testfase</h3>
+      
+      <!-- 
+        ⚠️ VERVANG DE ACTION URL MET JOUW GOOGLE FORM LINK 
+        Hoe maken: Google Forms → Versturen → < > embed → kopieer de "action" URL 
+      -->
+      <form 
+        action="https://docs.google.com/forms/d/e/JOUE_FORM_ID/formResponse" 
+        method="POST" 
+        target="_self"
+        id="wachtalert-form"
+      >
+        
+        <!-- Hidden fields for Google Forms (pas aan naar jouw form) -->
+        <input type="hidden" name="fvv" value="1">
+        
+        <div class="form-group">
+          <label for="email">E-mailadres *</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="entry.123456789" 
+            class="form-control" 
+            placeholder="jij@voorbeeld.be"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="postcode">Postcode *</label>
+          <input 
+            type="text" 
+            id="postcode" 
+            name="entry.987654321" 
+            class="form-control" 
+            placeholder="bv. 9000"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            required
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="zorgtype">Ik zoek een afspraak voor *</label>
+          <select id="zorgtype" name="entry.456789123" class="form-control" required>
+            <option value="">Kies een optie...</option>
+            <option value="tandarts">🦷 Tandarts (routine check-up)</option>
+            <option value="tandarts_urgent">🦷 Tandarts (pijn / urgent)</option>
+            <option value="huisarts">🩺 Huisarts</option>
+            <option value="ander">🔍 Ander specialisme</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="communicatie">Ik wil alerts ontvangen via *</label>
+          <select id="communicatie" name="entry.789123456" class="form-control" required>
+            <option value="">Kies een optie...</option>
+            <option value="whatsapp">💬 WhatsApp</option>
+            <option value="email">📧 E-mail</option>
+            <option value="beide">💬 + 📧 Beide</option>
+          </select>
+        </div>
+        
+        <!-- GDPR CONSENT -->
+        <div class="consent">
+          <strong>🔒 Je privacy:</strong> We gebruiken je data ALLEEN om je te waarschuwen bij vrijkomende afspraken. 
+          Geen verkoop, geen spam. <a href="#privacy" onclick="document.getElementById('privacy').scrollIntoView({behavior:'smooth'}); return false;">Lees onze privacyverklaring</a>.
+        </div>
+        
+        <label class="checkbox-group">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span>Ik ga akkoord met de <a href="#privacy" onclick="document.getElementById('privacy').scrollIntoView({behavior:'smooth'}); return false;">privacyverklaring</a> en wil alerts ontvangen.</span>
+        </label>
+        
+        <button type="submit" class="btn" id="submit-btn">
+          ✅ Meld me aan - Gratis
+        </button>
+        
+      </form>
+      
+      <!-- Success message (hidden by default) -->
+      <div id="success-message" style="display:none; text-align:center; padding:16px; background:#e8f5e9; border-radius:8px; margin-top:16px; color:#2e7d32;">
+        🎉 Bedankt! Je staat op de lijst. 
+        <br><small>We contacteren je binnen 24u met de volgende stappen.</small>
+      </div>
+      
+    </section>
+    
+    <!-- FOOTER -->
+    <footer id="privacy">
+      <p>
+        <a href="#" onclick="alert('Privacyverklaring: We verzamelen alleen e-mail, postcode, zorgtype en communicatie-voorkeur. Geen medische data. Je kan je data altijd laten verwijderen via privacy@wachtalert.be'); return false;">
+          Privacyverklaring
+        </a>
+        <a href="#" onclick="alert('WachtAlert is een dienst van [Jouw Naam], zelfstandige in bijberoep. Contact: hello@wachtalert.be'); return false;">
+          Over ons
+        </a>
+        <a href="#" onclick="alert('Heb je een vraag? Stuur een mail naar hello@wachtalert.be'); return false;">
+          Contact
+        </a>
+      </p>
+      <p style="margin-top:12px; font-size:0.8rem;">
+        © 2026 WachtAlert • Gemaakt in België 🇧🇪
+      </p>
+    </footer>
+    
+  </div>
+  
+  <!-- SIMPLE FORM HANDLING (optional enhancement) -->
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+    
+    // Form submission enhancement (optional)
+    const form = document.getElementById('wachtalert-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successMsg = document.getElementById('success-message');
+    
+    if (form) {
+      form.addEventListener('submit', function() {
+        // Disable button to prevent double-submit
+        submitBtn.disabled = true;
+        submitBtn.textContent = '⏳ Verzenden...';
+        
+        // Show success message after 2 seconds (since form opens in new tab)
+        setTimeout(() => {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+          // Scroll to success message
+          successMsg.scrollIntoView({ behavior: 'smooth' });
+        }, 2000);
+      });
+    }
+    
+    // Animate elements on scroll (simple version)
+    const animateOnScroll = () => {
+      document.querySelectorAll('.animate').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 50) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }
+      });
+    };
+    
+    // Initialize animations
+    document.querySelectorAll('.animate').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(10px)';
+      el.style.transition = 'opacity 0.4s ease-out, transform 0.4s ease-out';
+    });
+    
+    // Trigger on load + scroll
+    window.addEventListener('load', animateOnScroll);
+    window.addEventListener('scroll', animateOnScroll);
+  </script>
+  
+</body>
+</html>
